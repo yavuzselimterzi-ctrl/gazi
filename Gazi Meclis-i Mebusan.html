@@ -2220,6 +2220,7 @@
             let target = current;
             let ticking = false;
             const maxScroll = () => Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+            const galleryDialogOpen = () => document.querySelector('#gazi-galeri-dialog[open], #gazi-fotograf-dialog[open]');
 
             function rafLoop(){
                 current += (target - current) * ease;
@@ -2233,6 +2234,7 @@
             }
 
             window.addEventListener('wheel', function(e){
+                if (galleryDialogOpen()) return;
                 e.preventDefault();
                 const multiplier = 10.5;
                 const delta = e.deltaY * multiplier;
@@ -2247,6 +2249,7 @@
 
             // Keyboard navigation support
             window.addEventListener('keydown', function(e){
+                if (galleryDialogOpen()) return;
                 const step = window.innerHeight * 2.2;
                 if (['ArrowDown','PageDown','ArrowUp','PageUp','Home','End',' '].includes(e.key)) {
                     if (e.key === 'ArrowDown') target = Math.min(maxScroll(), target + 80);
